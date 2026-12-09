@@ -3,6 +3,7 @@ node_modules
 dist
 .env
 .env.local
+*.tsbuildinfo
 apps/web/uploads
 npm-debug.log*
 yarn-debug.log*

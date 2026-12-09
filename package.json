@@ -5,7 +5,8 @@
   "scripts": {
     "clean": "node -e \"try{fs.rmSync('apps/web/.next', {recursive: true, force: true})}catch(e){}\"",
     "dev": "pnpm --filter web dev",
-    "build": "pnpm --filter @eraser/database db:generate && pnpm --filter web build",
+    "build": "pnpm --filter @eraser/shared-types build && pnpm --filter @eraser/database db:generate && pnpm --filter web build",
+    "postinstall": "pnpm --filter @eraser/database db:generate",
     "start": "pnpm --filter web start",
     "db:generate": "pnpm --filter @eraser/database db:generate",
     "db:push": "pnpm --filter @eraser/database db:push",

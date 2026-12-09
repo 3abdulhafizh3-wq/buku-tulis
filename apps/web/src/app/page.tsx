@@ -92,8 +92,8 @@ export default function NotesWorkspacePage() {
       setActiveNote(updatedActive);
 
       // Update sidebar summary immediately
-      setNotes((prev) =>
-        prev.map((n) =>
+      setNotes((prev: NoteSummary[]) =>
+        prev.map((n: NoteSummary) =>
           n.id === activeNote.id
             ? {
                 ...n,
@@ -162,7 +162,7 @@ export default function NotesWorkspacePage() {
           createdAt: created.createdAt,
           updatedAt: created.updatedAt,
         };
-        setNotes((prev) => [summary, ...prev]);
+        setNotes((prev: NoteSummary[]) => [summary, ...prev]);
         setActiveNote(created);
         // Refresh notebook counts
         const nbRes = await fetch('/api/notebooks');
@@ -206,7 +206,7 @@ export default function NotesWorkspacePage() {
     });
     if (res.ok) {
       const data = await res.json();
-      setNotebooks((prev) => [...prev, data.notebook]);
+      setNotebooks((prev: NotebookItem[]) => [...prev, data.notebook]);
     }
   };
 
@@ -214,10 +214,10 @@ export default function NotesWorkspacePage() {
     if (!confirm('Hapus buku catatan ini? Catatan di dalamnya tetap tersimpan.')) return;
     const res = await fetch(`/api/notebooks/${id}`, { method: 'DELETE' });
     if (res.ok) {
-      setNotebooks((prev) => prev.filter((nb) => nb.id !== id));
+      setNotebooks((prev: NotebookItem[]) => prev.filter((nb: NotebookItem) => nb.id !== id));
       if (selectedNotebookId === id) setSelectedNotebookId(null);
-      setNotes((prev) =>
-        prev.map((n) => (n.notebookId === id ? { ...n, notebookId: null } : n))
+      setNotes((prev: NoteSummary[]) =>
+        prev.map((n: NoteSummary) => (n.notebookId === id ? { ...n, notebookId: null } : n))
       );
       if (activeNote?.notebookId === id) {
         setActiveNote({ ...activeNote, notebookId: null });
@@ -244,11 +244,11 @@ export default function NotesWorkspacePage() {
       throw new Error(err.error || 'Gagal menambahkan media');
     }
     const data = await res.json();
-    setActiveNote((prev) =>
+    setActiveNote((prev: NoteDetail | null) =>
       prev ? { ...prev, media: [...prev.media, data.media] } : prev
     );
-    setNotes((prev) =>
-      prev.map((n) =>
+    setNotes((prev: NoteSummary[]) =>
+      prev.map((n: NoteSummary) =>
         n.id === activeNote.id ? { ...n, mediaCount: n.mediaCount + 1 } : n
       )
     );
@@ -257,7 +257,7 @@ export default function NotesWorkspacePage() {
   // Update caption
   const handleUpdateMediaCaption = async (mediaId: string, caption: string) => {
     if (!activeNote) return;
-    setActiveNote((prev) =>
+    setActiveNote((prev: NoteDetail | null) =>
       prev
         ? {
             ...prev,
@@ -281,13 +281,13 @@ export default function NotesWorkspacePage() {
     });
 
     if (res.ok || res.status === 404) {
-      setActiveNote((prev) =>
+      setActiveNote((prev: NoteDetail | null) =>
         prev && prev.id === targetNoteId
           ? { ...prev, media: prev.media.filter((m) => m.id !== mediaId) }
           : prev
       );
-      setNotes((prev) =>
-        prev.map((n) =>
+      setNotes((prev: NoteSummary[]) =>
+        prev.map((n: NoteSummary) =>
           n.id === targetNoteId
             ? { ...n, mediaCount: Math.max(0, n.mediaCount - 1) }
             : n

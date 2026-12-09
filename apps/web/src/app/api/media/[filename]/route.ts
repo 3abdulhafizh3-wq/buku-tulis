@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
 import fsp from 'fs/promises';
+import { getUploadsDir } from '@/lib/uploads';
 
 const MIME_MAP: Record<string, string> = {
   '.png': 'image/png',
@@ -22,7 +23,7 @@ export async function GET(
 ) {
   try {
     const safeName = path.basename(params.filename);
-    const filePath = path.join(process.cwd(), 'uploads', safeName);
+    const filePath = path.join(getUploadsDir(), safeName);
 
     const stat = await fsp.stat(filePath).catch(() => null);
     if (!stat || !stat.isFile()) {

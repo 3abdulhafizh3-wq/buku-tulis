@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs/promises';
 import { deleteNoteMedia, updateNoteMedia } from '@/lib/db';
+import { getUploadsDir } from '@/lib/uploads';
 
 export async function PATCH(
   req: NextRequest,
@@ -37,7 +38,7 @@ export async function DELETE(
     // Clean up local uploaded file if it belongs to /api/media/
     if (result.url && result.url.startsWith('/api/media/')) {
       const safeName = path.basename(result.url);
-      const filePath = path.join(process.cwd(), 'uploads', safeName);
+      const filePath = path.join(getUploadsDir(), safeName);
       await fs.unlink(filePath).catch(() => {});
     }
 

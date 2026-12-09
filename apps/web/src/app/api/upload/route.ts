@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs/promises';
+import { getUploadsDir } from '@/lib/uploads';
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB for video/photo uploads
 
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const uploadsDir = path.join(process.cwd(), 'uploads');
+    const uploadsDir = getUploadsDir();
     await fs.mkdir(uploadsDir, { recursive: true });
 
     const originalExt = path.extname(file.name) || (isImage ? '.png' : '.mp4');

@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Notebook {
+  id          String   @id @default(uuid())
+  name        String
+  color       String   @default("#3b82f6")
+  notes       Note[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("notebooks")
+}
+
+model Note {
+  id         String      @id @default(uuid())
+  title      String      @default("Catatan Baru")
+  content    String      @default("") @db.Text
+  paperStyle String      @default("lined") // "lined" | "grid" | "plain"
+  isPinned   Boolean     @default(false)
+  isFavorite Boolean     @default(false)
+  notebookId String?
+  notebook   Notebook?   @relation(fields: [notebookId], references: [id], onDelete: SetNull)
+  media      NoteMedia[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([notebookId])
+  @@map("notes")
+}
+
+model NoteMedia {
+  id        String   @id @default(uuid())
+  type      String   // "image" | "video"
+  url       String
+  filename  String?
+  mimeType  String?
+  caption   String?
+  order     Int      @default(0)
+  noteId    String
+  note      Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([noteId])
+  @@map("note_media")
+}

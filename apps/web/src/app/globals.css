@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --desk-bg: #e7dfd1;
+  --paper-bg: #fffdf5;
+  --rule-line: #c7d9f6;
+  --margin-line: #f29b9b;
+}
+
+body {
+  background-color: var(--desk-bg);
+  color: #1e293b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Buku Tulis: Kertas Bergaris Klasik (garis tepat setiap 32px) */
+.paper-lined {
+  background-color: var(--paper-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--rule-line) 31px,
+    var(--rule-line) 32px
+  );
+  background-size: 100% 32px;
+  background-position: 0 0;
+}
+
+/* Buku Tulis: Kertas Kotak-Kotak */
+.paper-grid {
+  background-color: #fffef9;
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.45) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Buku Tulis: Kertas Polos Hangat */
+.paper-plain {
+  background-color: #fffdf7;
+}
+
+/* Garis Margin Merah Vertikal di sisi kiri buku tulis */
+.notebook-margin-line {
+  background: linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 52px,
+    rgba(244, 114, 114, 0.55) 52px,
+    rgba(244, 114, 114, 0.55) 53.5px,
+    transparent 53.5px,
+    transparent 56px,
+    rgba(244, 114, 114, 0.45) 56px,
+    rgba(244, 114, 114, 0.45) 57px,
+    transparent 57px
+  );
+}
+
+@media (max-width: 640px) {
+  .notebook-margin-line {
+    background: linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 34px,
+      rgba(244, 114, 114, 0.55) 34px,
+      rgba(244, 114, 114, 0.55) 35.5px,
+      transparent 35.5px
+    );
+  }
+}
+
+/* Efek selotip pada foto/video di atas buku tulis */
+.washi-tape {
+  background: rgba(253, 230, 138, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  border-left: 1px dashed rgba(217, 119, 6, 0.25);
+  border-right: 1px dashed rgba(217, 119, 6, 0.25);
+}
+
+/* Cegah drag & copy-paste saat gambar/video ditekan lama */
+.no-media-drag {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Scrollbar lembut */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.55);
+}

@@ -1,0 +1,19 @@
+{
+  "name": "eraser-clone-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "clean": "node -e \"try{fs.rmSync('apps/web/.next', {recursive: true, force: true})}catch(e){}\"",
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter @eraser/database db:generate && pnpm --filter web build",
+    "start": "pnpm --filter web start",
+    "db:generate": "pnpm --filter @eraser/database db:generate",
+    "db:push": "pnpm --filter @eraser/database db:push",
+    "db:seed": "pnpm --filter @eraser/database db:seed",
+    "db:studio": "pnpm --filter @eraser/database db:studio",
+    "lint": "pnpm --filter web lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
